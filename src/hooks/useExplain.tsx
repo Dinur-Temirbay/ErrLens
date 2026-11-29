@@ -9,12 +9,12 @@ export type ExplainState =
 
 function messageForStatus(status: number): string {
 	if (status === 400) {
-		return 'Проверь введённый текст: он пустой или слишком длинный.'
+		return 'Please check the entered text: it is empty or too long.'
 	}
 	if (status === 502 || status === 504) {
-		return 'Сервис ИИ временно недоступен. Попробуй позже.'
+		return 'AI service is temporarily unavailable. Please try again later.'
 	}
-	return 'Что-то пошло не так. Попробуй ещё раз.'
+	return 'Something went wrong. Please try again.'
 }
 
 export function useExplain() {
@@ -39,13 +39,16 @@ export function useExplain() {
 			const parsed = ExplanationSchema.safeParse(data)
 
 			if (!parsed.success) {
-				setState({ status: 'error', error: 'Сервер вернул неожиданный ответ.' })
+				setState({
+					status: 'error',
+					error: 'Received invalid response from server.',
+				})
 				return
 			}
 
 			setState({ status: 'success', data: parsed.data })
 		} catch {
-			setState({ status: 'error', error: 'Не удалось связаться с сервером.' })
+			setState({ status: 'error', error: 'Failed to connect to server.' })
 		}
 	}, [])
 
