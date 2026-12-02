@@ -14,7 +14,10 @@ function messageForStatus(status: number): string {
 	if (status === 502 || status === 504) {
 		return 'AI service is temporarily unavailable. Please try again later.'
 	}
-	return 'Something went wrong. Please try again.'
+	if (status === 429) {
+		return 'Too many requests, please try again in a few minutes.'
+	}
+	return 'An unexpected error occurred. Please try again later.'
 }
 
 export function useExplain() {
